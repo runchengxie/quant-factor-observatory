@@ -14,6 +14,7 @@ export default function Alpha810FactorPage({ factor, snapshot }: { factor?: Alph
   const sensitivity = factor ? snapshot.inference_sensitivity?.factors[factor.name] : undefined
   const qValue = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? '—' : value < 0.0001 ? value.toExponential(2) : value.toFixed(4)
   if (!factor) return <main className="empty"><h1>{english ? 'Alpha factor not found' : '未找到 Alpha 因子'}</h1><p>{english ? 'This factor is not in the current public snapshot.' : '这个因子不在当前公开快照中。'}</p><a href={`${import.meta.env.BASE_URL}alpha810`}>{english ? 'Back to Alpha 810' : '返回 Alpha 810'}</a></main>
+  const catalogRevision = '5c53975e48541fc3e299bf64d5e781f6f3ad96ad'
   const groupLabels = factor.group_returns.map((item) => `G${item.group}`)
   const groupValues = factor.group_returns.map((item) => item.mean_return)
   const firstGroupReturn = factor.group_returns[0]?.mean_return
@@ -22,6 +23,14 @@ export default function Alpha810FactorPage({ factor, snapshot }: { factor?: Alph
   return <main className="page factor-detail-page">
     <a className="back" href={`${import.meta.env.BASE_URL}alpha810`}>← {english ? 'Alpha 810 factor catalog' : 'Alpha 810 因子目录'}</a>
     <section className="detail-head"><p className="eyebrow">{factor.family} / PUBLIC EVIDENCE</p><h1>{factor.name}</h1><p className="lede">{english ? 'Aggregate cross-sectional diagnostics from the current public snapshot.' : '当前公开快照中的横截面聚合诊断。'}</p></section>
+    {snapshot.code_revision === catalogRevision && (
+      <div className="panel">
+        <a href={`https://github.com/runchengxie/money-trees/blob/${catalogRevision}/docs/factor-catalog.csv`}>
+          {copy.alpha810.catalogLink} · <code>{factor.name}</code>
+        </a>
+        <p className="panel-note">{copy.alpha810.catalogNote}</p>
+      </div>
+    )}
     <ContextStrip items={[{ label: english ? 'Data version' : '数据版本', value: snapshot.data_version }, { label: english ? 'Observation range' : '观测区间', value: `${snapshot.dataset.date_start ?? '—'} → ${snapshot.dataset.date_end ?? '—'}` }, { label: english ? 'Coverage' : '覆盖率', value: factor.coverage.ratio === null ? '—' : `${(factor.coverage.ratio * 100).toFixed(1)}%` }, { label: english ? 'Return field' : '收益字段', value: snapshot.dataset.return_column }]} />
     <section className="panel plain-reading"><p className="eyebrow">{english ? 'START HERE' : '先看这里'}</p><h2>{english ? 'What these numbers mean' : '这些数字分别说明什么'}</h2><p>{english ? 'IC checks whether higher factor scores tend to line up with higher later returns. RankIC asks the same question using stock order instead of score size. A positive-rate percentage tells you on how many dates the relationship pointed upward. None of these is a portfolio return.' : 'IC 看因子分数较高的股票，之后是否也倾向于有较高收益；RankIC 不比较分数差多少，而比较股票排序是否与之后的收益排序一致。正值比例表示这种关系在多少个有效日期上是正的。这些统计都不是组合收益。'}</p><p>{english ? 'IR compares the average IC or RankIC with how much it varied from date to date. The group spread subtracts the average return of the lowest-score group from that of the highest-score group. Both are descriptive summaries before compounding and trading costs.' : 'IR 把 IC 或 RankIC 的平均值与它在不同日期之间的波动相比。分组收益差是最高分组的平均收益减去最低分组的平均收益。这些都是描述性汇总，未复利，也未扣交易成本。'}</p></section>
     <div className="metrics"><MetricCard label={english ? 'Mean IC' : 'IC 均值'} value={metric(factor.ic.mean, english)} note={`IR ${metric(factor.ic.ir, english, 3)}`} /><MetricCard label={english ? 'Mean RankIC' : 'RankIC 均值'} value={metric(factor.rank_ic.mean, english)} note={`IR ${metric(factor.rank_ic.ir, english, 3)}`} /><MetricCard label={english ? 'Positive IC rate' : 'IC 正值比例'} value={factor.ic.positive_rate === null ? english ? 'No data' : '暂无数据' : `${(factor.ic.positive_rate * 100).toFixed(1)}%`} /><MetricCard label={english ? 'Positive RankIC rate' : 'RankIC 正值比例'} value={factor.rank_ic.positive_rate === null ? english ? 'No data' : '暂无数据' : `${(factor.rank_ic.positive_rate * 100).toFixed(1)}%`} /></div>

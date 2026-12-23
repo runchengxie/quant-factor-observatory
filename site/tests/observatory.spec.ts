@@ -79,6 +79,8 @@ test('Alpha 810 schema 1.1 shows annual and uncertainty evidence', async ({ page
     await route.fulfill({ response, json: snapshot })
   })
   await page.goto('alpha810/factors/alpha101_001')
+  await expect(page.getByRole('link', { name: /Look up the definition in Money Trees/ }))
+    .toHaveAttribute('href', 'https://github.com/runchengxie/money-trees/blob/5c53975e48541fc3e299bf64d5e781f6f3ad96ad/docs/factor-catalog.csv')
   await expect(page.getByRole('heading', { name: 'How did the factor behave over time?' })).toBeVisible()
   await expect(page.locator('.annual-table tbody tr').nth(0)).toContainText('2025')
   await expect(page.locator('.annual-table tbody tr').nth(1)).toContainText('Regime: bear')
