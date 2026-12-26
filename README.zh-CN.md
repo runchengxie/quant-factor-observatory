@@ -2,17 +2,16 @@
 
 [English README](README.md)
 
-[打开线上 Observatory](https://runchengxie.github.io/quant-factor-observatory/)
+[打开因子观测站](https://runchengxie.github.io/quant-factor-observatory/)，查看因子定义和数据覆盖范围。读 Alpha 810 的结果时，可以对照单个因子的统计结果和多重检验校正结果。一次检验的因子越多，偶然出现显著结果的机会就越大。
 
-面向公开研究展示的因子 Observatory：浏览因子定义、数据质量、研究状态和已脱敏的聚合证据。
-
-本仓库不是因子计算引擎，也不包含原始行情、财报数据、逐股票信号、组合权重或私有研究代码。研究计算在私有环境完成后，只向本站导出公开契约允许的静态快照。
+本站读取经过审核的静态快照。因子计算和回测在站外完成，公开的聚合结果不含逐股信号或组合权重。
 
 ## 站点入口
 
 - `/`：研究总览与数据上下文
 - `/alpha810`：Alpha 810 聚合因子证据目录与详情
 - `/factors`：统一因子目录
+- `/quality`：历史风险数据质量
 - `/jumps`：跳跃风险分解展示
 - `/hermite`：分布形状与状态展示
 - `/fundamentals`：基本面与人力资本研究目录

@@ -1,5 +1,7 @@
 # Alpha 810 公开契约（中文参考）
 
+[English](alpha810-public-contract.md)
+
 本站消费由 `money-trees` 生成的静态 Alpha 810 聚合研究快照，不执行因子计算、模型训练或完整回测。
 
 ## 快照身份

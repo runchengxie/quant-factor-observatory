@@ -1,5 +1,7 @@
 # Alpha 810 Public Contract
 
+[简体中文](alpha810-public-contract.zh-CN.md)
+
 The site consumes a static aggregate Alpha 810 research snapshot produced by `money-trees`. It does not calculate factors, train models, or run a full backtest.
 
 ## Snapshot identity
